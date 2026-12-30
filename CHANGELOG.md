@@ -255,6 +255,20 @@ All notable changes to DockSec are documented in this file.
   missed the same port written as a range, in both short and long syntax. A
   range bound to loopback is still exempt. (#618)
 
+- **Exploit chains now catch sensitive ports inside a published range.** Chain
+  detection missed a sensitive port written as a range, in both short and long
+  syntax, because the range could not be parsed. A range bound to loopback is
+  still exempt. (#627)
+
+- **`--audit-log` no longer redacts known DockSec identifiers and standard
+  filenames.** Rule IDs such as `compose-missing-healthcheck` and
+  `dockerfile-ai-baked-credential`, completeness gap codes such as
+  `COMPOSE_SERVICE_SCAN_FAILED`, and names such as
+  `docker-compose.production.yml` or `Dockerfile.production.linux` were written
+  as `[REDACTED-BY-DOCKSEC]`. They now appear as they are, while long or
+  passphrase-like strings, including in a filename suffix, are still redacted.
+  (#623)
+
 ### Added
 
 - **A new `chain-lateral-to-escape` exploit chain flags an internet-facing service that
